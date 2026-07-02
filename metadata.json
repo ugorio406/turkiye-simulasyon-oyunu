@@ -1,0 +1,6 @@
+{
+  "name": "Türkiye Yönetim Simülasyonu",
+  "description": "Türkiye Cumhuriyeti Strateji ve Politika Simülasyonu Oyunu",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

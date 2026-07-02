@@ -1,0 +1,151 @@
+167:export interface GameState {
+168-  gameSettings?: {
+169-    disableElections: boolean;
+170-    winAllElections: boolean;
+171-    disabledEvents: string[];
+172-  };
+173-  cityStructures?: Record<string, Record<string, Record<number, number>>>; // city -> structureId -> level -> count
+174-  stateFactories?: Record<string, Record<string, number>>; // city name -> factory type -> count
+175-  privateFactories?: Record<string, Record<string, number>>; // city name -> factory type -> count
+176-  cityStateFactoryAggressiveness?: Record<string, 'low' | 'medium' | 'high' | 'auto'>; // city name -> aggressiveness
+177-  cityGovernorFunds?: Record<string, number>; // city name -> extra funds transferred
+178-  cityMayorFunds?: Record<string, number>; // city name -> extra funds transferred to mayor
+179-  activeEventIds?: string[];
+180-  pendingNextEventIds?: { id: string; delay: number }[];
+181-  selectedEventChoices?: Record<string, string>;
+182-  gradualEffects?: { 
+183-    id: string; 
+184-    remainingMonths: number; 
+185-    effects: Partial<GameState> | any; 
+186-  }[];
+187-  completedEventIds?: string[];
+188-  countryRelations?: Record<string, number>; // Dynamic relationship modifiers
+189-  nextElectionDate?: Date;
+190-  lastElectionResults?: {
+191-    iktidar: number;
+192-    cumhuriyet: number;
+193-    milliyetci: number;
+194-  };
+195-  showElectionScreen?: boolean;
+196-  gameOver?: boolean;
+197-  currentDate: Date;
+198-  inboxMails?: any[]; // Store all emails here
+199-  budget: number;
+200-  internalDebt: number;
+201-  interestRate: number;
+202-  exchangeRate?: number;
+203-  reserves?: number;
+204-  reservePolicy?:
+205-    | "rational"
+206-    | "aggressive_defense"
+207-    | "exporter"
+208-    | "free_floating"
+209-    | "manual";
+210-  manualReserveIntervention?: number;
+211-  externalDebt?: number; // In Billion USD
+212-  cdsScore?: number; // 0-1000
+213-  taxComplianceRate?: number;
+214-  taxComplianceModifier?: number;
+215-  shadowEconomySize?: number;
+216-  shadowEconomyModifier?: number;
+217-  priceIndex?: number;
+218-  marketData?: {
+219-    bist100: number;
+220-    sp500: number;
+221-    goldOunceUsd: number;
+222-    euroRate: number;
+223-  };
+224-  activeScenarios?: string[];
+225-  history?: any[];
+226-  publicSupport: number;
+227-  stability: number;
+228-  corruption: number;
+229-  socialTension: number;
+230-  authority: number;
+231-  inflation: number;
+232-  unemployment: number;
+233-  gdpGrowth: number;
+234-  gdp?: number; // In TRY
+235-  gdpPerCapita?: number; // In USD
+236-  activeScreen:
+237-    | "dashboard"
+238-    | "news"
+239-    | "economy"
+240-    | "economy_macro"
+241-    | "economy_hub"
+242-    | "policies"
+243-    | "parliament"
+244-    | "sociology"
+245-    | "taxes"
+246-    | "budgets"
+247-    | "cabinet"
+248-    | "foreignPolicy"
+249-    | "cities"
+250-    | "statistics";
+251-  activePoliciesInProcess: EnactmentProcess[];
+252-  implementedPolicyIds: string[];
+253-  implementedPolicyDates?: Record<string, string>; // policy ID -> ISO Date passed
+254-  policyFundingLevels?: Record<string, number>; // policy ID -> funding percentage (0-100)
+255-  holdingRelations?: Record<string, number>;
+256-  holdingActions?: Record<string, {
+257-    taxExempted?: boolean;
+258-    lastContractDate?: number;
+259-    lastFineDate?: number;
+260-  }>;
+261-  treaties: Treaty[];
+262-  statistics?: GameStatistics;
+263-  sociology: {
+264-    birthRate: number;
+265-    womenEmployment: number;
+266-    traditionalMarriageRate: number;
+267-    divorceRate: number;
+268-    avgHouseholdSize: number;
+269-    ruralPopulation: number; // Added ruralPopulation
+270-    educationLevels: {
+271-      middleSchoolAndBelow: number;
+272-      highSchool: number;
+273-      university: number;
+274-    };
+275-  };
+276-  psychology: {
+277-    generalHappiness: number;
+278-    futureHope: number;
+279-    stressLevel: number;
+280-    politicalPolarization: number;
+281-    trustInJustice: number;
+282-    youthAnxiety: number;
+283-    socialMediaAddiction: number;
+284-    nationalPride: number;
+285-  };
+286-  politicalProfile: {
+287-    conservatism: number;
+288-    nationalism: number;
+289-    liberalism: number;
+290-    socialDemocracy: number;
+291-    authoritarianism: number;
+292-    secularism: number;
+293-  };
+294-  notifications: {
+295-    id: string;
+296-    title?: string;
+297-    message: string;
+298-    type: "success" | "error" | "info";
+299-  }[];
+300-  taxRates: Record<string, number>;
+301-  subBudgetMultipliers?: Record<string, Record<string, number>>;
+302-  lastTurnMultipliers?: Record<string, Record<string, number>>;
+303-  ministers: Record<string, { 
+304-    name: string; 
+305-    changedThisTurn: boolean;
+306-    stats?: {
+307-      loyalty: number;
+308-      competence: number;
+309-      popularity: number;
+310-      vision: number;
+311-    }
+312-  }>;
+313-  ministryDelegation?: Record<string, 'full' | 'partial' | 'none'>;
+314-  ministryDelegationSettings?: Record<string, {
+315-    partialThreshold?: number;
+316-    fullAggressiveness?: 'auto' | 'low' | 'medium' | 'high';
+317-    eventAuthority?: 'manual' | 'minister';
